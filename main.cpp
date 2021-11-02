@@ -2,7 +2,7 @@
  * This program calculates Hermite polynomials at the given point
  * for orders up to 5.
  *
- * Copyleft 2021.
+ * Copyright 2021.
  *
  * Author: Anonymous.
  */
