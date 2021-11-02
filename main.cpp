@@ -6,17 +6,16 @@
  */
 double hermite(unsigned n, double x)
 {
-	switch(n)
+	double h0 = 1.;
+	double h1 = 2.*x;
+	double h2 = n ? h1 : h0;
+	for(unsigned i = 1; i < n; i++)
 	{
-	case 0:
-		return 1.;
-	case 1:
-		return 2.*x;
-	case 2:
-		return 4.*x*x - 2.;
-	default:
-		throw std::out_of_range("Polynomial order is out of range");
+		h2 = 2.*x*h1 - 2.*i*h0;
+		h0 = h1;
+		h1 = h2;
 	}
+	return h2;
 }
 
 int main()
@@ -24,7 +23,7 @@ int main()
 	double x = 0.;
 	std::cout << "Input x = ";
 	std::cin >> x;
-	for(unsigned n = 0; n < 3; n++)
+	for(unsigned n = 0; n < 5; n++)
 		std::cout << "H" << std::to_string(n) << " = " << hermite(n, x) << std::endl;
 	return 0;
 }
