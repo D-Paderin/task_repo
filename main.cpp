@@ -1,3 +1,4 @@
+#include "greeting.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -21,6 +22,7 @@ double hermite(unsigned n, double x)
 
 int main()
 {
+	my_awesome_greeting();
 	double x = 0.;
 	std::cout << "Input x = ";
 	std::cin >> x;
