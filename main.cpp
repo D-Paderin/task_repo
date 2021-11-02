@@ -1,3 +1,12 @@
+/**
+ * This program calculates Hermite polynomials at the given point
+ * for orders up to 5.
+ *
+ * Copyleft 2021.
+ *
+ * Author: Dmitrii Paderin.
+ */
+
 #include <iostream>
 #include <stdexcept>
 
