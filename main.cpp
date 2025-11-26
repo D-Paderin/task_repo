@@ -4,7 +4,7 @@
  *
  * Copyright 2021.
  *
- * Author: Anonymous.
+ * Author: Dmitrii Paderin.
  */
 
 #include <iostream>
