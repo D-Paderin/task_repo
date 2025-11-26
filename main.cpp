@@ -15,21 +15,16 @@
  */
 double hermite(unsigned n, double x)
 {
-	switch(n)
+	double h0 = 1.;
+	double h1 = 2.*x;
+	double h2 = n ? h1 : h0;
+	for(unsigned i = 1; i < n; i++)
 	{
-	case 0:
-		return 1.;
-	case 1:
-		return 2.*x;
-	case 2:
-		return 4.*x*x - 2.;
-	case 3:
-		return 8.*x*x*x - 12.*x;
-	case 4:
-		return (16.*x*x - 48.)*x*x + 12.;
-	default:
-		throw std::out_of_range("Polynomial order is out of range");
+		h2 = 2.*x*h1 - 2.*i*h0;
+		h0 = h1;
+		h1 = h2;
 	}
+	return h2;
 }
 
 int main()
